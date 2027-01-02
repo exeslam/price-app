@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Цены</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e4e4e9;--plate:#f5f5f7;--fill:#ececf0;--us:#1d1d1f;--kr:#0071e3;--ka:#e30f2d;--up:#1a7f37;--kr2:#e8f2fd;--ka2:#fdebed;--hero:#000;--heroink:#fff;--heromute:#98989f;color-scheme:light}
+:lang(ko){word-break:keep-all}
+[data-dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a8;--line:#333338;--plate:#f5f5f7;--fill:#2c2c2f;--us:#f5f5f7;--kr:#4aa3ff;--ka:#ff5a6a;--up:#4cd471;--kr2:#0f2a47;--ka2:#43161c;--hero:#1c1c1e;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}button{border:0;background:none;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--kr);outline-offset:2px}[hidden]{display:none!important}
+h1{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0}
+.date{color:var(--mute);font-size:15px;font-weight:600;padding-top:18px}.head{padding-bottom:16px}.date{display:flex;justify-content:space-between;align-items:center}.date button{min-height:36px;padding:0 14px;border-radius:18px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:26px;padding:18px;display:flex;flex-direction:column;min-width:0;width:100%;transition:transform .18s}.w{grid-column:1/-1}
+button.tile:active,.p:active{transform:scale(.975)}
+.k{font-size:15px;font-weight:600;line-height:1.25}.sub{color:var(--mute);font-size:14px;line-height:1.3}
+.sq{min-height:164px;justify-content:space-between}.big{font-size:60px;font-weight:700;letter-spacing:-.05em;line-height:.95}.mid{font-size:32px;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:1}
+.big.wait,.mid.wait{font-size:22px;letter-spacing:-.02em;line-height:1.15;color:var(--mute);font-weight:600}
+.hero{background:var(--hero);color:var(--heroink);padding:22px 20px 24px}.hero p{margin:12px 0 0;font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.025em;color:var(--heromute)}.hero p b{font-weight:600;color:var(--heroink)}.hero .k{color:var(--heromute)}
+.ph{background:var(--plate);border-radius:18px;isolation:isolate;overflow:hidden;display:block}.ph img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.spot{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:stretch}.spot .ph{height:168px}.spot>div:first-child{display:flex;flex-direction:column;min-width:0}
+.spot h2{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pr{margin-top:auto;padding-top:12px;display:grid;gap:3px}.pr div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.pr span{color:var(--mute)}.pr b{font-weight:600}.pr .kr b{color:var(--kr)}.pr .ka b{color:var(--ka)}
+.br{display:grid;grid-template-columns:104px 1fr 44px;gap:10px;align-items:center;width:100%;min-height:44px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.br b{text-align:right;font-weight:600}.br i{display:block;height:12px;border-radius:6px;background:var(--kr);min-width:12px}
+.mos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.mos .ph{aspect-ratio:1;border-radius:14px}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin:18px 12px 0}
+.bar{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);margin:0 -16px;padding:10px 16px 12px}
+.back{color:var(--kr);font-size:17px;min-height:44px;padding-right:20px}.bar input{width:100%;height:44px;border:0;border-radius:14px;padding:0 14px;background:var(--fill);font-size:17px}.bar input::placeholder{color:var(--mute)}
+.lh{padding:8px 0 14px}.lh .sub{margin-top:6px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;height:36px;padding:0 15px;border-radius:18px;background:var(--card);font-size:14px;font-weight:500}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.p{background:var(--card);border-radius:24px;padding:10px 10px 14px;display:flex;flex-direction:column;min-width:0;transition:transform .18s}.p .ph{aspect-ratio:1;width:100%;position:relative}
+.tag{position:absolute;left:8px;top:8px;font-size:13px;font-weight:600;padding:4px 9px;border-radius:12px;background:var(--kr);color:#fff;mix-blend-mode:normal}[data-dark] .tag{background:#0071e3}.tag.ka,[data-dark] .tag.ka{background:#e30f2d}.tag.q,[data-dark] .tag.q{background:#e4e4e9;color:#1d1d1f}
+.p>*:not(.ph){margin-inline:4px}.p .sub{font-size:13px;margin-top:10px}.p .t{font-weight:600;line-height:1.22;margin-top:2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.p .pr{font-size:14px;padding-top:10px}
+.empty{grid-column:1/-1;margin:40px 24px;text-align:center;color:var(--mute);font-size:17px}
+.others summary{font-weight:600;cursor:pointer;min-height:24px}.others .row:first-of-type{margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:11px 0;border-top:1px solid var(--line);min-height:44px}.row:first-of-type{border-top:0}.row small{display:block;color:var(--mute);font-size:13px}.row>div:first-child{min-width:0;overflow-wrap:anywhere}.row .r{text-align:right;flex:none;font-weight:600;white-space:nowrap}.row .r small{font-weight:400}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0}dialog::backdrop{background:rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px);opacity:.3}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}.x{position:sticky;top:14px;float:right;width:44px;height:44px;margin:0 14px -58px 0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;font-size:17px;z-index:2}
+.shot{padding:0;overflow:hidden}.shot .ph{border-radius:0;height:280px;background:#fff}.shot>div:last-child{padding:16px 18px 18px}.shot h2{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:2px 0 4px}
+.trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trio .tile{border-radius:20px;padding:13px 12px;gap:10px}.trio b{font-size:18px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}.trio .no{color:var(--mute);font-weight:500;font-size:15px}.trio .kr{background:var(--kr2)}.trio .ka{background:var(--ka2)}.trio .kr b{color:var(--kr)}.trio .ka b{color:var(--ka)}.trio .kr .sub,.trio .ka .sub{color:var(--ink)}
+.trio .no.no{color:var(--mute)}.trio .off{background:var(--card)}
+.adv{gap:6px}.adv .mid{margin:2px 0}.chg{color:var(--ka)!important}.chg.up{color:var(--up)!important}.s svg{width:100%;height:48px;display:block;margin-bottom:10px}
+</style></head><body>
+<main id="home"></main>
+<section id="list" hidden><div class="bar"><button class="back" data-home id="bk"></button><input id="q" type="search" autocomplete="off"><div class="chips" id="chips"></div></div><div class="lh" id="lh"></div><div class="grid" id="m"></div></section>
+<dialog id="d"></dialog>
+<script>
+const tg=window.Telegram?.WebApp,$=i=>document.getElementById(i);
+const H=new URLSearchParams(location.hash.slice(1));
+// язык: выбор в приложении → язык из кнопки бота → язык Telegram
+let KO=(()=>{let l;try{l=localStorage.getItem('lang')}catch{}return(l||H.get('l')||(tg?.initDataUnsafe?.user?.language_code||'').slice(0,2))==='ko'})();
+const _=(ru,ko)=>KO?ko:ru;
+const paint=()=>{const k=tg?.initData?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.toggleAttribute('data-dark',k);const c=k?'#000000':'#f5f5f7';try{tg?.setHeaderColor(c);tg?.setBackgroundColor(c)}catch{}};
+tg?.ready();tg?.expand();paint();tg?.onEvent?.('themeChanged',paint);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=x=>Math.round(x).toLocaleString(KO?'ko-KR':'ru-RU'),T=x=>num(x)+' ₸',W=x=>num(x)+' ₩',pct=x=>(x>0?'+':'−')+Math.abs(x*100).toFixed(0)+'%';
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'',ph=(p,z,x='')=>`<span class="ph">${safe(p.image)?`<img src="${safe(p.image)}?preset=${z}" alt="" loading="lazy">`:''}${x}</span>`;
+const N=.02;let D,tab='all',brand='',homeY=0,NB;
+const all=p=>[...p.kr,...p.kz,...p.an],news=p=>all(p).filter(o=>Math.abs(o.change)>=N).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
+const V={kaspi:{get h(){return _('На Kaspi дешевле','Kaspi가 더 저렴한 제품')},get d(){return _('Те же товары, что у нас. Сверху самая большая разница.','우리와 같은 제품이며, 차이가 큰 순서입니다.')},f:p=>p.kz_min&&p.kz_min.vs<-N,s:p=>p.kz_min.vs,t:p=>[pct(p.kz_min.vs),'ka']},
+ korea:{get h(){return _('Подешевели в Корее','한국에서 가격이 내려간 제품')},get d(){return _('Цена в Корее ниже той, от которой мы считали свою.','현재 한국 가격이 우리 기준가보다 낮습니다.')},f:p=>p.base_gap!=null&&p.base_gap<-N,s:p=>p.base_gap,t:p=>[pct(p.base_gap),'']},
+ moved:{get h(){return _('Изменились','가격이 바뀐 제품')},get d(){return _('Новая цена против прошлого сбора.','지난 수집과 비교한 가격입니다.')},f:p=>news(p).length,s:p=>-Math.abs(news(p)[0].change),t:p=>{const o=news(p)[0];return[pct(o.change),o.market==='kr'?'':'ka']}},
+ all:{get h(){return _('Все товары','전체 제품')},d:'',f:()=>1,s:()=>0,t:p=>p.markup?['×'+dec(p.markup),'q']:null}};
+const dec=x=>KO?x.toFixed(2):x.toFixed(2).replace('.',','),dm=d=>new Date(d+'T12:00').toLocaleDateString(KO?'ko-KR':'ru-RU',{day:'numeric',month:'long'}),pick=k=>D.rows.filter(V[k].f).sort((a,b)=>V[k].s(a)-V[k].s(b));
+const split=p=>{let n=p.name;const m=n.match(/^(.*?)\s*\((.*)\)\s*$/);let v='';if(m){n=m[1];v=m[2]}for(const b of [p.brand,'B&A','KYRiA Therapy','Cafuné','Re:laco'])if(n.toLowerCase().startsWith(b.toLowerCase()+' '))n=n.slice(b.length+1);return[n,v]};
+const lines=p=>`<div class="pr"><div><span>${_('Мы','우리')}</span><b>${T(p.kzt)}</b></div>${p.kr_min?`<div class="kr"><span>${_('Корея','한국')}</span><b>${T(p.kr_min*D.rate)}</b></div>`:''}${p.kz_min?`<div class="ka"><span>Kaspi</span><b>${T(p.kz_min.per)}</b></div>`:''}</div>`;
+const card=p=>{const[n,v]=split(p),t=V[tab].t(p);return`<button class="p" data-s="${esc(p.sku)}">${ph(p,'medium',t?`<span class="tag ${t[1]}">${t[0]}</span>`:'')}<div class="sub">${esc(p.brand)}${v?' · '+esc(v):''}</div><div class="t">${esc(n)}</div>${lines(p)}</button>`};
+const plural=n=>KO?n+'개 제품':n+' '+(n%10===1&&n%100!==11?'товар':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'товара':'товаров');
+const verb=(n,a,b)=>n%10===1&&n%100!==11?a:b;
+function home(){const K=pick('kaspi'),R=pick('korea'),M=D.first?[]:pick('moved'),nm=p=>esc(split(p)[0]);
+ // сводка словами: только то, что есть в данных
+ const say=[],kb=K[0]&&esc(K[0].brand),rb=R[0]&&esc(R[0].brand);
+ if(K.length)say.push(_(`<b>${plural(K.length)} на Kaspi</b> дешевле, чем у нас. Больше всего отличается ${kb}: <b>${pct(K[0].kz_min.vs)}</b>.`,`<b>Kaspi에서 ${plural(K.length)}</b>이 우리보다 저렴합니다. 차이가 가장 큰 브랜드: ${kb} <b>${pct(K[0].kz_min.vs)}</b>.`));else if(D.kz)say.push(_('На Kaspi <b>никто не дешевле</b> нас.','Kaspi에는 우리보다 <b>저렴한 제품이 없습니다</b>.'));
+ if(R.length)say.push(_(`В Корее ${verb(R.length,'подешевел','подешевели')} <b>${plural(R.length)}</b>, сильнее всего ${rb}: <b>${pct(R[0].base_gap)}</b>.`,`한국에서 <b>${plural(R.length)}</b>의 가격이 내려갔습니다. 하락 폭이 가장 큰 브랜드: ${rb} <b>${pct(R[0].base_gap)}</b>.`));else say.push(_('В Корее цены <b>не ниже</b> наших расчётных.','한국 가격은 우리 기준가보다 <b>낮지 않습니다</b>.'));
+ if(!D.first)say.push(M.length?_(`С прошлого сбора цена изменилась у <b>${M.length}</b>.`,`지난 수집 이후 <b>${plural(M.length)}</b>의 가격이 바뀌었습니다.`):_('С прошлого сбора цены <b>не менялись</b>.','지난 수집 이후 <b>가격 변동이 없습니다</b>.'));
+ if(!D.kz)say.push(_('Цены Kaspi появятся <b>после утреннего сбора</b>.','Kaspi 가격은 <b>오전 수집 후</b> 표시됩니다.'));
+ const top=K[0]||R[0],mk=D.rows.map(p=>p.markup).filter(Boolean).sort((a,b)=>a-b),med=mk.length?(mk[mk.length-1>>1]+mk[mk.length>>1])/2:0;
+ const by={};R.forEach(p=>(by[p.brand]??=[]).push(p));const B=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,5);
+ const seen=new Set,mos=D.rows.filter(p=>p.image&&!seen.has(p.brand)&&seen.add(p.brand)).slice(0,5);
+ const num=(k,l,n,c,w)=>`<button class="tile sq" data-t="${k}"><span class="k">${l}</span>${w?`<span class="big wait">${w}</span>`:`<span class="big" style="color:var(--${c})">${n}</span>`}<span class="sub">${w?_('соберём утром','오전에 수집합니다'):KO?'개 제품':plural(n).replace(/^\d+ /,'')}</span></button>`;
+ $('home').innerHTML=`<div class="head"><div class="date"><span>${dm(D.day)}</span><button data-lang>${KO?'Русский':'한국어'}</button></div><h1>${_('Сводка цен','가격 요약')}</h1></div><div class="grid">
+ <div class="tile w hero"><span class="k">${_('Главное сегодня','오늘의 핵심')}</span><p>${say.join(' ')}</p></div>
+ ${num('kaspi',_('Kaspi дешевле нас','Kaspi가 더 저렴'),K.length,'ka',D.kz?'':_('Ещё нет цен','아직 가격 없음'))}${num('korea',_('Корея подешевела','한국 가격 하락'),R.length,'kr','')}
+ ${top?`<button class="tile w" data-s="${esc(top.sku)}"><div class="spot" style="width:100%"><div><span class="k" style="color:var(--${K[0]?'ka':'kr'})">${K[0]?_('Самый большой разрыв с Kaspi','Kaspi와 가격 차이가 가장 큰 제품'):_('Сильнее всего упал в Корее','한국 가격이 가장 많이 내려간 제품')}</span><h2>${nm(top)}</h2><span class="sub">${esc(top.brand)}</span>${lines(top)}</div>${ph(top,'medium')}</div></button>`:''}
+ ${NB?`<div class="tile sq"><span class="k">${_('1 тенге','1텡게')}</span><span class="mid">${dec(1/NB.krw)} ₩</span><span class="sub">${_('Нацбанк, ','카자흐스탄 국립은행, ')}${dm(NB.date)}</span></div>
+ <div class="tile sq"><span class="k">${_('1 доллар','1달러')}</span><span class="mid">${dec(NB.usd)} ₸</span><span class="sub">${_('или','또는')} ${W(NB.usd/NB.krw)}</span></div>`:''}
+ <div class="tile w" style="flex-direction:row;justify-content:space-between;align-items:center;gap:14px"><div><span class="k">${_('Наша цена к корейской','한국 가격 대비 우리 가격')}</span><br><span class="sub">${_(`медиана по ${mk.length} ${verb(mk.length,'товару','товарам')}`,`${mk.length}개 제품의 중앙값`)}</span></div><span class="mid">${med?'×'+dec(med):'–'}</span></div>
+ ${B.length?`<div class="tile w"><span class="k" style="margin-bottom:6px">${_('Какие бренды подешевели в Корее','한국에서 가격이 내려간 브랜드')}</span>${B.map(([b,ps])=>`<button class="br" data-t="korea" data-b="${esc(b)}"><span>${esc(b)}</span><i style="width:${ps.length/B[0][1].length*100}%"></i><b>${ps.length}</b></button>`).join('')}</div>`:''}
+ <${M.length?'button':'div'} class="tile w" ${M.length?'data-t="moved"':''}><span class="k">${_('С прошлого сбора','지난 수집 이후 변동')}</span>${M.length?M.slice(0,3).map(p=>{const o=news(p)[0],c=o.market==='kr'?W:T;return`<div class="row"><div>${nm(p)}<small>${esc(p.brand)}, ${o.market==='kr'?_('Корея','한국'):'Kaspi'}</small></div><div class="r"><span class="chg ${o.change>0?'up':''}">${pct(o.change)}</span><small>${c(o.prev)} → ${c(o.price)}</small></div></div>`}).join('')+(M.length>3?`<span class="sub" style="padding-top:8px">${_('Показать все','전체 보기')}: ${M.length}</span>`:''):`<span class="sub" style="margin-top:6px;font-size:16px">${D.first?_('Это первый сбор. Завтра здесь появятся цены, которые изменились.','첫 수집입니다. 바뀐 가격은 내일부터 여기에 표시됩니다.'):_('Ни одна цена не изменилась.','바뀐 가격이 없습니다.')}</span>`}</${M.length?'button':'div'}>
+ <button class="tile w" data-t="all"><span class="k">${_('Все товары','전체 제품')}: ${D.rows.length}</span><div class="mos" style="width:100%">${mos.map(p=>ph(p,'small')).join('')}</div></button></div>
+ ${(KO?D.warn_ko:D.warn).map(x=>`<div class="foot">${esc(x)}</div>`).join('')}`}
+function draw(){const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),v=V[tab],hit=s=>q.every(w=>s.toLowerCase().includes(w));
+ let ps=pick(tab);const names=[...new Set(ps.map(p=>p.brand))].sort((a,b)=>a.localeCompare(b));if(!names.includes(brand))brand='';
+ $('chips').innerHTML=names.length>1?['',...names].map(b=>`<button data-c="${esc(b)}" aria-pressed="${b===brand}">${esc(b||_('Все бренды','모든 브랜드'))}</button>`).join(''):'';
+ ps=ps.filter(p=>(!brand||p.brand===brand)&&hit(p.brand+' '+p.name+' '+p.sku));if(tab==='all')ps.sort((a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name));
+ $('lh').innerHTML=`<h1>${v.h}</h1><div class="sub">${plural(ps.length)}${v.d&&ps.length?'. '+v.d:''}</div>`;
+ let h=ps.map(card).join('');
+ if(!h)h=`<div class="empty">${q.length?_('Не нашёл. Введите бренд латиницей или откройте «Все товары».','찾지 못했습니다. 브랜드명을 영문으로 입력하거나 «전체 제품»을 열어 보세요.'):tab==='moved'&&D.first?_('Изменения появятся завтра, когда будет с чем сравнить.','비교할 데이터가 쌓이는 내일부터 표시됩니다.'):tab==='kaspi'&&!D.kz?_('Цены Kaspi появятся после утреннего сбора.','Kaspi 가격은 오전 수집 후 표시됩니다.'):_('Здесь пусто: цены в порядке.','해당하는 제품이 없습니다.')}</div>`;
+ const ex=D.extra.filter(e=>(!brand||e.brand===brand)&&hit(e.brand+' '+e.title));
+ if(tab==='kaspi'&&ex.length)h+=`<details class="tile w others" style="display:block"><summary>${_('Ещё на Kaspi, у нас таких нет','Kaspi에만 있는 제품')}: ${ex.length}</summary>${ex.map(e=>`<button class="row" data-u="${safe(e.url)}"><div>${esc(e.title)}</div><div class="r">${T(e.price)}</div></button>`).join('')}</details>`;
+ $('m').innerHTML=h}
+function go(t,b=''){if(!$('home').hidden)homeY=scrollY;tab=t;brand=b;$('home').hidden=true;$('list').hidden=false;draw();$('chips').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0);tg?.BackButton?.show()}
+function toHome(){$('q').value='';$('list').hidden=true;$('home').hidden=false;scrollTo(0,homeY);tg?.BackButton?.hide()}
+const spark=h=>{if(h.length<3)return'';const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v);if(a===b)return'';return`<svg viewBox="0 0 300 48" preserveAspectRatio="none" role="img" aria-label="${num(a)} – ${num(b)}"><polyline fill="none" stroke="var(--kr)" stroke-linecap="round" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((y,i)=>`${i/(v.length-1)*296+2},${44-(y-a)/(b-a)*40}`).join(' ')}"/></svg>`};
+const src=o=>{const k=o.market==='kr',c=k?W:T,s=[!k&&o.title,!o.in_stock&&_('нет в наличии','품절'),o.list_price&&_('без скидки ','정가 ')+c(o.list_price),o.kind==='other'&&_('другой объём, на наш выходит ','용량이 다름, 우리 용량 환산 ')+T(o.per),o.day!==D.day&&_('цена за ','수집일 ')+dm(o.day)].filter(Boolean).map(esc).join(' · ');
+ return`<button class="row" data-u="${safe(o.url)}"><div>${esc(o.shop)} ↗${s?`<small>${s}</small>`:''}${Math.abs(o.change)>=N?`<small class="chg ${o.change>0?'up':''}">${_('было','이전')} ${c(o.prev)}, ${pct(o.change)}</small>`:''}</div><div class="r">${T(o.kzt)}${k?`<small>${W(o.price)}</small>`:''}</div></button>${spark(o.hist)}`};
+function show(s){const p=D.rows.find(p=>p.sku===s);if(!p)return;const[n,v]=split(p);const box=(t,a)=>a.length?`<div class="tile w"><span class="k">${t}</span>${a.map(src).join('')}</div>`:'';let adv='';
+ if(p.base_gap!=null&&p.base_gap<-N){const w=p.krw*p.kr_min/p.base;adv=`<div class="tile w adv"><span class="k">${_('С той же наценкой вышло бы','같은 배수를 적용한 가격')}</span><span class="mid">${T(w*D.rate)}</span><span class="sub">${_(`Нашу цену считали от ${W(p.base)}, сейчас в Корее ${W(p.kr_min)}.`,`우리 기준가 ${W(p.base)} → 현재 한국 가격 ${W(p.kr_min)}`)}</span></div>`}
+ const t3=(c,l,x)=>`<div class="tile ${x?c:'off'}"><span class="sub">${l}</span><b class="${x?'':'no'}">${x?T(x):_('нет цены','가격 없음')}</b></div>`;
+ $('d').innerHTML=`<button class="x" data-x aria-label="${_('Закрыть','닫기')}">✕</button><div class="s"><div class="grid"><div class="tile w shot">${ph(p,'medium')}<div><span class="sub">${esc(p.brand)}</span><h2>${esc(n)}</h2><span class="sub">${esc(v)}</span></div></div>
+ <div class="trio">${t3('',_('Мы','우리'),p.kzt)}${t3('kr',_('Корея','한국'),p.kr_min&&p.kr_min*D.rate)}${t3('ka','Kaspi',p.kz_min&&p.kz_min.per)}</div>${adv}
+ <div class="tile w"><span class="k">${_('У нас','우리 사이트')}</span><button class="row" data-u="https://bestee.kz/ru/p/${encodeURIComponent(p.slug)}"><div>${_('Открыть на сайте','사이트에서 보기')} ↗${p.our_prev?`<small>${_('было','이전')} ${W(p.our_prev)}</small>`:''}</div><div class="r">${T(p.kzt)}<small>${W(p.krw)}</small></div></button></div>
+ ${box(_('В Корее','한국'),p.kr)}${box('Kaspi',p.kz)}${box(_('Похожие на Kaspi','Kaspi의 유사 제품'),p.an)}</div></div>`;
+ $('d').showModal();$('d').scrollTop=0;document.body.style.overflow='hidden';tg?.BackButton?.show()}
+$('d').addEventListener('close',()=>{document.body.style.overflow='';if($('list').hidden)tg?.BackButton?.hide()});tg?.BackButton?.onClick(()=>$('d').open?$('d').close():toHome());
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('d')||b?.dataset.x!=null)return $('d').close();if(!b)return;if(b.dataset.u)return tg?.initData?tg.openLink(b.dataset.u):window.open(b.dataset.u,'_blank','noopener');if(b.dataset.lang!=null){KO=!KO;try{localStorage.setItem('lang',KO?'ko':'ru')}catch{}ui();return home()}if(b.dataset.home!=null)return toHome();if(b.dataset.c!=null){brand=b.dataset.c;draw();return scrollTo(0,0)}if(b.dataset.t)return go(b.dataset.t,b.dataset.b);if(b.dataset.s)return show(b.dataset.s);});
+$('q').oninput=()=>{if($('q').value&&tab!=='all'){tab='all';brand=''}draw()};
+// курс Нацбанка: из выкладки, из кнопки бота или с прошлого открытия — берём самый новый
+function rate(){const a=[D.nbk];try{a.push(JSON.parse(localStorage.getItem('nbk')))}catch{}const h=(H.get('r')||'').split(',');if(h.length===3)a.push({date:h[0],krw:+h[1],usd:+h[2]});
+ const r=a.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.krw>0&&x.usd>0).sort((x,y)=>x.date<y.date?1:-1)[0];try{r&&localStorage.setItem('nbk',JSON.stringify(r))}catch{}return r}
+function ui(){document.documentElement.lang=_('ru','ko');document.title=_('Цены','가격');$('bk').textContent='‹ '+_('Сводка','요약');$('q').placeholder=_('Бренд или товар','브랜드 또는 제품명');$('q').setAttribute('aria-label',$('q').placeholder);$('d').setAttribute('aria-label',_('Товар','제품'))}
+ui();$('home').innerHTML=`<div class="empty">${_('Открываю цены…','가격을 불러오는 중…')}</div>`;
+(async()=>{let key=H.get('k');try{key?localStorage.setItem('k',key):key=localStorage.getItem('k')}catch{}
+ if(!key)throw _('Откройте приложение кнопкой в боте.','봇의 버튼으로 앱을 열어 주세요.');
+ const r=await fetch('data.bin?'+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw _('Цены не загрузились. Проверьте интернет и откройте ещё раз.','가격을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.');
+ const b=new Uint8Array(await r.arrayBuffer());let t;
+ try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()),'AES-GCM',false,['decrypt']);t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}catch{throw _('Ссылка устарела. Отправьте боту /start и откройте заново.','링크가 만료되었습니다. 봇에 /start를 보내고 다시 열어 주세요.')}
+ D=JSON.parse(new TextDecoder().decode(t));NB=rate();home();if(H.get('q'))$('q').value=H.get('q');if(V[H.get('t')]||H.get('q'))go(H.get('q')?'all':H.get('t'));if(H.get('s'))show(H.get('s'))
+})().catch(e=>{$('home').innerHTML=`<div class="empty">${esc(typeof e==='string'?e:_('Приложение не открылось. Закройте его и откройте заново.','앱이 열리지 않았습니다. 닫았다가 다시 열어 주세요.'))}</div>`;if(typeof e!=='string')console.error(e)});
+</script></body></html>
